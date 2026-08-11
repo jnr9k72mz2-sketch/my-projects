@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Мои проекты</title>
+  <style>
+    :root{
+      --bg:#f7f1ea;--bg2:#fffaf7;--card:#fffdfb;--text:#4a3a31;--muted:#8e7769;--line:#ead8cc;
+      --rose:#e8c8c1;--sage:#cad9c8;--latte:#dcc5b1;--peach:#f1d8c7;
+      --shadow:0 16px 40px rgba(109,77,58,.10);
+      --button-shadow:0 10px 18px rgba(120,92,77,.18), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(0,0,0,.06);
+      --button-shadow-active:inset 0 4px 8px rgba(0,0,0,.10), inset 0 -1px 0 rgba(255,255,255,.65);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;color:var(--text);
+      background:
+        radial-gradient(circle at 0% 0%,rgba(232,200,193,.52),transparent 25%),
+        radial-gradient(circle at 100% 15%,rgba(202,217,200,.42),transparent 28%),
+        linear-gradient(180deg,var(--bg2),var(--bg));
+    }
+    .wrap{max-width:1320px;margin:0 auto;padding:26px 18px 40px}
+    .panel{background:rgba(255,253,251,.88);border:1px solid rgba(234,216,204,.95);border-radius:32px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-bottom:26px}
+    .hero-main{padding:30px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+    .hero-main::before{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,rgba(232,200,193,.40),rgba(202,217,200,.24));filter:blur(10px)}
+    .eyebrow{display:inline-block;align-self:flex-start;padding:8px 14px;border-radius:999px;background:#fff7f2;border:1px solid var(--line);color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;position:relative;z-index:1}
+    h1{margin:0;font-size:clamp(36px,6vw,66px);letter-spacing:-.05em;line-height:1.03;position:relative;z-index:1}
+    .hero-side{padding:20px;display:grid;gap:14px;align-content:start}
+    .mini-card{border-radius:24px;padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,249,244,.95));border:1px solid var(--line)}
+    .mini-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
+    .mini-value{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.05em;margin-bottom:8px}
+    .mini-text{color:var(--muted);font-size:15px;line-height:1.5}
+    .section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
+    .section-title{font-size:34px;font-weight:800;letter-spacing:-.04em}.section-note{color:var(--muted);font-size:15px}
+    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+    .project{background:rgba(255,253,251,.92);border:1px solid rgba(234,216,204,.95);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:330px;transition:.2s ease}
+    .project:hover{transform:translateY(-4px);box-shadow:0 22px 52px rgba(109,77,58,.14)}
+    .cover{padding:18px;min-height:132px;display:flex;align-items:flex-end;color:#3f2f27;position:relative;overflow:hidden}
+    .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.22));pointer-events:none}
+    .cover-rose{background:linear-gradient(135deg,#efd8d4,#dfc1bd 56%,#f9eee8)}
+    .cover-sage{background:linear-gradient(135deg,#dce8dc,#c7d8c7 56%,#eef5ed)}
+    .cover-latte{background:linear-gradient(135deg,#eedfce,#d5c0ab 56%,#f8f2ea)}
+    .cover-peach{background:linear-gradient(135deg,#f4e0d2,#edc8ba 56%,#fff5ef)}
+    .cover-badge{position:absolute;top:16px;left:16px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.72);backdrop-filter:blur(8px);font-size:13px;font-weight:600}
+    .project-title{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.04em;position:relative;z-index:1}
+    .project-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+    .desc{color:var(--muted);line-height:1.6;font-size:15px;margin:0 0 18px;min-height:72px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tag{padding:8px 11px;border-radius:999px;background:#fff7f2;border:1px solid var(--line);color:var(--muted);font-size:13px}
+    .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+    .btn{text-decoration:none;border-radius:18px;padding:12px 16px;min-height:48px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;transition:.18s ease;cursor:pointer;box-shadow:var(--button-shadow)}
+    .btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:var(--button-shadow-active)}
+    .btn-primary{background:linear-gradient(180deg,#5a493f,#43352f);color:#fff}.btn-secondary{background:linear-gradient(180deg,#fff,#f6eee8);border-color:var(--line);color:#4b3a32}.btn-danger{background:linear-gradient(180deg,#d88d87,#c9716a);color:#fff}
+    .editor{padding:24px;margin-bottom:28px}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field.full{grid-column:1/-1}
+    label{display:block;font-size:14px;font-weight:700;margin-bottom:8px;color:#5a473f}
+    input,textarea,select{width:100%;border:1px solid var(--line);border-radius:18px;padding:14px 16px;font:inherit;background:#fffdfa;color:var(--text);outline:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.03)}
+    textarea{min-height:100px;resize:vertical} input:focus,textarea:focus,select:focus{border-color:#c4ab97;box-shadow:0 0 0 4px rgba(220,197,177,.24)}
+    .editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{margin-top:12px;color:var(--muted);font-size:14px;min-height:20px}
+    .footer{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+    @media(max-width:1100px){.hero{grid-template-columns:1fr}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.wrap{padding:16px 14px 32px}.hero-main,.hero-side,.editor{padding:20px}.projects{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.section-title{font-size:28px}}
+  
+    .login-overlay{
+      position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+      background:linear-gradient(180deg,rgba(255,250,247,.96),rgba(247,241,234,.98));
+    }
+    .login-card{
+      width:min(430px,100%);padding:28px;border-radius:28px;background:#fffdfb;
+      border:1px solid var(--line);box-shadow:0 24px 70px rgba(109,77,58,.16);
+    }
+    .login-card h2{margin:0 0 6px;font-size:30px}
+    .login-card p{margin:0 0 18px;color:var(--muted)}
+    .login-msg{min-height:22px;margin-top:12px;color:#b5655f;font-size:14px}
+    .top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <h2>Мои проекты</h2>
+    <p>Вход в личную страницу</p>
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" autocomplete="username">
+    <label for="loginPassword" style="margin-top:12px">Пароль</label>
+    <input id="loginPassword" type="password" autocomplete="current-password">
+    <button class="btn btn-primary" id="loginBtn" style="width:100%;margin-top:16px">Войти</button>
+    <div id="loginMsg" class="login-msg"></div>
+  </div>
+</div>
+<div class="wrap">
+  <section class="hero">
+    <div class="panel hero-main">
+      <div class="eyebrow">My digital space</div>
+      <h1>Мои проекты</h1>
+    </div>
+    <div class="panel hero-side">
+      <div class="mini-card"><div class="mini-label">Всего проектов</div><div class="mini-value" id="projectCount">0</div></div>
+      <div class="mini-card">
+        <div class="mini-label">Синхронизация</div>
+        <div class="mini-text" id="syncText">Ожидание входа…</div>
+        <div class="top-actions" style="margin-top:14px">
+          <button class="btn btn-secondary" id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel editor">
+    <div class="section-head" style="margin-top:0">
+      <div class="section-title">Добавить проект</div>
+      <div class="section-note">Новая карточка сохранится в Firebase</div>
+    </div>
+
+    <div class="editor-grid">
+      <div class="field"><label for="title">Название проекта</label><input id="title" type="text" placeholder="Например: Typer Game"></div>
+      <div class="field"><label for="badge">Метка</label><input id="badge" type="text" placeholder="Например: Games"></div>
+      <div class="field full"><label for="description">Краткое описание</label><textarea id="description" placeholder="Пара слов о проекте"></textarea></div>
+      <div class="field"><label for="url">Ссылка на сайт</label><input id="url" type="url" placeholder="https://..."></div>
+      <div class="field"><label for="github">Ссылка на GitHub</label><input id="github" type="url" placeholder="https://github.com/..."></div>
+      <div class="field"><label for="cover">Цвет карточки</label>
+        <select id="cover">
+          <option value="cover-rose">Розово-бежевый</option>
+          <option value="cover-sage">Шалфейный</option>
+          <option value="cover-latte">Латте</option>
+          <option value="cover-peach">Персиковый</option>
+        </select>
+      </div>
+      <div class="field"><label for="tags">Теги</label><input id="tags" type="text" placeholder="games, kids, english"></div>
+    </div>
+
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="addBtn">Добавить проект</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <div class="section-head">
+    <div class="section-title">Проекты</div>
+    <div class="section-note">Все ваши ссылки</div>
+  </div>
+
+  <section id="projects" class="projects"></section>
+  <div class="panel footer"><div>✨ Мои сайты и проекты</div><div id="footerStatus">Firebase</div></div>
+</div>
+
+<script>
+const API_KEY="AIzaSyDYl2oXtPhB_7YYppbCQZHZRFIxD5Vzp0w";
+const DB_ROOT="https://oge-progress-tracker-default-rtdb.europe-west1.firebasedatabase.app";
+const PROJECTS_PATH="projects";
+
+let token="";
+let firebaseProjects={};
+
+const defaultProjects=[
+  {
+    id:"oge-public",
+    badge:"Tracking",
+    title:"OGE Tracker Public",
+    description:"Публичный трекер результатов ФИПИ-тестов.",
+    tags:["public","results","students"],
+    cover:"cover-rose",
+    primaryUrl:"https://jnr9k72mz2-sketch.github.io/oge-tracker-public/",
+    secondaryUrl:"https://github.com/jnr9k72mz2-sketch/oge-tracker-public",
+    system:true
+  },
+  {
+    id:"oge-admin",
+    badge:"Admin",
+    title:"OGE Tracker Admin",
+    description:"Админка для редактирования результатов учеников.",
+    tags:["admin","firebase","edit"],
+    cover:"cover-sage",
+    primaryUrl:"https://jnr9k72mz2-sketch.github.io/oge-tracker-admin/",
+    secondaryUrl:"https://github.com/jnr9k72mz2-sketch/oge-tracker-admin",
+    system:true
+  }
+];
+
+function esc(s){
+  return String(s??"")
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+async function signIn(){
+  const btn=document.getElementById("loginBtn");
+  const msg=document.getElementById("loginMsg");
+  btn.disabled=true;btn.textContent="Входим…";msg.textContent="";
+  try{
+    const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        email:document.getElementById("loginEmail").value.trim(),
+        password:document.getElementById("loginPassword").value,
+        returnSecureToken:true
+      })
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(data?.error?.message||"AUTH_ERROR");
+    token=data.idToken;
+    sessionStorage.setItem("myProjectsToken",token);
+    document.getElementById("loginOverlay").classList.add("hidden");
+    await loadProjects();
+  }catch(e){
+    const m=String(e.message||e);
+    msg.textContent=m.includes("INVALID_LOGIN_CREDENTIALS")
+      ?"Неверный email или пароль."
+      :"Ошибка входа: "+m;
+  }finally{
+    btn.disabled=false;btn.textContent="Войти";
+  }
+}
+
+document.getElementById("loginBtn").onclick=signIn;
+document.getElementById("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")signIn()});
+
+document.getElementById("logoutBtn").onclick=()=>{
+  sessionStorage.removeItem("myProjectsToken");
+  token="";
+  document.getElementById("loginOverlay").classList.remove("hidden");
+};
+
+function allProjects(){
+  return [...defaultProjects, ...Object.entries(firebaseProjects).map(([id,p])=>({id,...p,system:false}))];
+}
+
+function render(){
+  const wrap=document.getElementById("projects");
+  wrap.innerHTML="";
+  const items=allProjects();
+  document.getElementById("projectCount").textContent=items.length;
+
+  items.forEach(p=>{
+    const card=document.createElement("article");
+    card.className="project";
+    const tags=(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+    const deleteBtn=p.system?"":`<button class="btn btn-danger" data-delete="${esc(p.id)}">Удалить</button>`;
+    card.innerHTML=`
+      <div class="cover ${esc(p.cover||"cover-rose")}">
+        <div class="cover-badge">${esc(p.badge||"Project")}</div>
+        <div class="project-title">${esc(p.title||"Без названия")}</div>
+      </div>
+      <div class="project-body">
+        <p class="desc">${esc(p.description||"")}</p>
+        <div class="tags">${tags}</div>
+        <div class="buttons">
+          <a class="btn btn-primary" href="${esc(p.primaryUrl||"#")}" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
+          ${p.secondaryUrl ? `<a class="btn btn-secondary" href="${esc(p.secondaryUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>`:""}
+          ${deleteBtn}
+        </div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+
+  document.querySelectorAll("[data-delete]").forEach(btn=>{
+    btn.onclick=()=>deleteProject(btn.dataset.delete);
+  });
+}
+
+async function api(path,options={}){
+  const sep=path.includes("?")?"&":"?";
+  const r=await fetch(`${DB_ROOT}/${path}.json${sep}auth=${encodeURIComponent(token)}`,options);
+  const text=await r.text();
+  let data=null;
+  try{data=text?JSON.parse(text):null}catch{}
+  if(!r.ok) throw new Error((data&&data.error)||`HTTP ${r.status}`);
+  return data;
+}
+
+async function loadProjects(){
+  document.getElementById("syncText").textContent="Получаю данные…";
+  try{
+    firebaseProjects=await api(PROJECTS_PATH)||{};
+    render();
+    document.getElementById("syncText").textContent="Данные синхронизированы";
+    document.getElementById("footerStatus").textContent="Firebase • online";
+  }catch(e){
+    console.error(e);
+    document.getElementById("syncText").textContent="Ошибка загрузки";
+    document.getElementById("footerStatus").textContent="Ошибка Firebase";
+  }
+}
+
+async function addProject(){
+  const status=document.getElementById("status");
+  const title=document.getElementById("title").value.trim();
+  const url=document.getElementById("url").value.trim();
+  if(!title||!url){status.textContent="Заполните название и ссылку на сайт.";return}
+
+  const payload={
+    title,
+    badge:document.getElementById("badge").value.trim()||"Project",
+    description:document.getElementById("description").value.trim(),
+    primaryUrl:url,
+    secondaryUrl:document.getElementById("github").value.trim(),
+    cover:document.getElementById("cover").value,
+    tags:document.getElementById("tags").value.split(",").map(x=>x.trim()).filter(Boolean),
+    createdAt:Date.now()
+  };
+
+  status.textContent="Сохраняю…";
+  try{
+    await api(PROJECTS_PATH,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    ["title","badge","description","url","github","tags"].forEach(id=>document.getElementById(id).value="");
+    document.getElementById("cover").value="cover-rose";
+    status.textContent="Проект добавлен ✓";
+    await loadProjects();
+  }catch(e){
+    console.error(e);
+    status.textContent="Firebase не разрешил запись. Проверьте Rules.";
+  }
+}
+
+async function deleteProject(id){
+  if(!confirm("Удалить этот проект?")) return;
+  try{
+    await api(`${PROJECTS_PATH}/${encodeURIComponent(id)}`,{method:"DELETE"});
+    await loadProjects();
+  }catch(e){
+    alert("Не удалось удалить проект.");
+  }
+}
+
+document.getElementById("addBtn").onclick=addProject;
+
+window.addEventListener("load",async()=>{
+  const old=sessionStorage.getItem("myProjectsToken");
+  if(old){
+    token=old;
+    document.getElementById("loginOverlay").classList.add("hidden");
+    try{await loadProjects()}
+    catch{
+      sessionStorage.removeItem("myProjectsToken");
+      token="";
+      document.getElementById("loginOverlay").classList.remove("hidden");
+    }
+  }
+});
+</script>
+</body>
+</html>
